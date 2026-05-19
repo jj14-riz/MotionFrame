@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotionFrame Studio</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    * {
+      font-family: 'Barlow', sans-serif;
+    }
+
+    body {
+      background: #050505;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .navbar {
+      backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.8);
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,0.08), transparent 30%),
+        linear-gradient(to bottom right, #0d0d0d, #000000);
+      padding: 120px 0;
+    }
+
+    .hero-title {
+      letter-spacing: -2px;
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .hero-title span {
+      color: #888;
+    }
+
+    .hero-text {
+      color: #cfcfcf;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .btn-main {
+      background: white;
+      color: black;
+      border-radius: 14px;
+      padding: 14px 30px;
+      font-weight: 700;
+      border: none;
+      transition: 0.3s;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-2px);
+      background: #d9d9d9;
+    }
+
+    .btn-outline-custom {
+      border: 1px solid #333;
+      color: white;
+      border-radius: 14px;
+      padding: 14px 30px;
+      transition: 0.3s;
+    }
+
+    .btn-outline-custom:hover {
+      background: #121212;
+      border-color: #555;
+    }
+
+    .receipt-card,
+    .service-card,
+    .package-card,
+    .booking-card {
+      background: #0d0d0d;
+      border: 1px solid #1f1f1f;
+      border-radius: 28px;
+      transition: 0.3s;
+    }
+
+    .service-card:hover,
+    .package-card:hover {
+      transform: translateY(-6px);
+      border-color: #444;
+    }
+
+    .package-price {
+      font-size: 3rem;
+      font-weight: 800;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      font-weight: 800;
+    }
+
+    .section-text {
+      color: #a1a1a1;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .form-control,
+    .form-select,
+    textarea {
+      background: #000 !important;
+      border: 1px solid #333 !important;
+      color: white !important;
+      border-radius: 16px !important;
+      padding: 14px 18px !important;
+    }
+
+    .form-control:focus,
+    .form-select:focus,
+    textarea:focus {
+      border-color: white !important;
+      box-shadow: none !important;
+    }
+
+    footer {
+      border-top: 1px solid #1f1f1f;
+      color: #888;
+    }
+
+    @media (max-width: 991px) {
+      .hero {
+        text-align: center;
+      }
+
+      .hero-title {
+        font-size: 3rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-title {
+        font-size: 2.4rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .package-price {
+        font-size: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-3">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-3" href="#">MotionFrame</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-4 mt-3 mt-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="#services">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#packages">Packages</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#booking">Booking</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-main ms-lg-3" href="#booking">Book Now</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+          <span class="badge rounded-pill bg-dark border border-secondary px-4 py-3 mb-4 text-light">
+            Cinematic Photo & Video Services
+          </span>
+
+          <h1 class="hero-title mb-4">
+            Capture <span>Every Moment</span>
+          </h1>
+
+          <p class="hero-text mb-5">
+            Affordable cinematic shoots for barkadas, birthdays, social media reels,
+            couples, and events.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+            <a href="#booking" class="btn btn-main">Start Booking</a>
+            <a href="#packages" class="btn btn-outline-custom">View Packages</a>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="receipt-card p-4 p-md-5 shadow-lg">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <small class="text-secondary">Booking Receipt</small>
+                <h2 class="fw-bold mt-2">#MF-1026</h2>
+              </div>
+
+              <span class="badge bg-success-subtle text-success border border-success px-3 py-2 rounded-pill">
+                Pending
+              </span>
+            </div>
+
+            <div class="border-bottom border-secondary py-3 d-flex justify-content-between">
+              <span class="text-secondary">Package</span>
+              <strong>Starter Combo</strong>
+            </div>
+
+            <div class="border-bottom border-secondary py-3 d-flex justify-content-between">
+              <span class="text-secondary">People</span>
+              <strong>3 Persons</strong>
+            </div>
+
+            <div class="border-bottom border-secondary py-3 d-flex justify-content-between">
+              <span class="text-secondary">Video Quality</span>
+              <strong>1080p</strong>
+            </div>
+
+            <div class="border-bottom border-secondary py-3 d-flex justify-content-between">
+              <span class="text-secondary">Status</span>
+              <strong class="text-warning">Awaiting Confirmation</strong>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center pt-4">
+              <h5>Total</h5>
+              <h2 class="fw-bold">₱299</h2>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="py-5">
+    <div class="container py-5">
+
+      <div class="text-center mb-5">
+        <h2 class="section-title mb-4">What We Offer</h2>
+        <p class="section-text">
+          Professional cinematic content made affordable for social media,
+          barkadas, birthdays, and events.
+        </p>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card p-4 h-100">
+            <i class="bi bi-camera-reels fs-1 mb-4"></i>
+            <h4 class="fw-bold mb-3">Cinematic Reels</h4>
+            <p class="text-secondary">Smooth and cinematic short-form videos for social media.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card p-4 h-100">
+            <i class="bi bi-people fs-1 mb-4"></i>
+            <h4 class="fw-bold mb-3">Group Photos</h4>
+            <p class="text-secondary">Perfect barkada and event shots using wide-angle cinematic framing.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card p-4 h-100">
+            <i class="bi bi-badge-4k fs-1 mb-4"></i>
+            <h4 class="fw-bold mb-3">1080p & 4K</h4>
+            <p class="text-secondary">High-quality exports optimized for mobile and social platforms.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMERA SHOWCASE -->
+  <section class="py-5 bg-black">
+    <div class="container py-5">
+
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+          <div class="receipt-card p-4 p-md-5 h-100">
+            <span class="badge rounded-pill bg-dark border border-secondary px-4 py-2 mb-4 text-light">
+              Camera Of Choice
+            </span>
+
+            <h2 class="section-title mb-4">
+              Insta360 Ace Pro
+            </h2>
+
+            <p class="hero-text mb-4">
+              Professional cinematic action camera used for dynamic wide-angle shots,
+              barkada coverage, cinematic reels, and social media content.
+            </p>
+
+            <div class="row g-3 mt-2">
+              <div class="col-6">
+                <div class="service-card p-3 text-center">
+                  <i class="bi bi-badge-4k fs-2 mb-2 d-block"></i>
+                  <strong>4K Video</strong>
+                </div>
+              </div>
+
+              <div class="col-6">
+                <div class="service-card p-3 text-center">
+                  <i class="bi bi-camera-video fs-2 mb-2 d-block"></i>
+                  <strong>Cinematic Reels</strong>
+                </div>
+              </div>
+
+              <div class="col-6">
+                <div class="service-card p-3 text-center">
+                  <i class="bi bi-people-fill fs-2 mb-2 d-block"></i>
+                  <strong>Group Friendly</strong>
+                </div>
+              </div>
+
+              <div class="col-6">
+                <div class="service-card p-3 text-center">
+                  <i class="bi bi-phone fs-2 mb-2 d-block"></i>
+                  <strong>Social Media Ready</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 text-center">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Insta360_camera.png/800px-Insta360_camera.png"
+            alt="Insta360 Ace Pro"
+            class="img-fluid"
+          >
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages" class="py-5 bg-black">
+    <div class="container py-5">
+
+      <div class="text-center mb-5">
+        <h2 class="section-title mb-4">Starter Packages</h2>
+        <p class="section-text">
+          Affordable pricing perfect for portfolio shoots and beginner clients.
+        </p>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-md-6 col-xl-4">
+          <div class="package-card p-4 h-100">
+            <i class="bi bi-camera fs-1 mb-4"></i>
+            <h3 class="fw-bold mb-3">Quick Shot</h3>
+            <div class="package-price mb-4">₱149</div>
+
+            <ul class="list-unstyled text-secondary mb-5">
+              <li class="mb-3">✔ 5 edited photos</li>
+              <li class="mb-3">✔ 10 minute session</li>
+              <li class="mb-3">✔ Up to 3 people</li>
+              <li class="mb-3">✔ JPG delivery</li>
+            </ul>
+
+            <button class="btn btn-main w-100">Select Package</button>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <div class="package-card p-4 h-100">
+            <i class="bi bi-film fs-1 mb-4"></i>
+            <h3 class="fw-bold mb-3">Starter Combo</h3>
+            <div class="package-price mb-4">₱299</div>
+
+            <ul class="list-unstyled text-secondary mb-5">
+              <li class="mb-3">✔ 5 edited photos</li>
+              <li class="mb-3">✔ 30 sec cinematic reel</li>
+              <li class="mb-3">✔ 15 minute session</li>
+              <li class="mb-3">✔ 1080p export</li>
+            </ul>
+
+            <button class="btn btn-main w-100">Select Package</button>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4 mx-md-auto">
+          <div class="package-card p-4 h-100">
+            <i class="bi bi-people-fill fs-1 mb-4"></i>
+            <h3 class="fw-bold mb-3">Barkada Combo</h3>
+            <div class="package-price mb-4">₱699</div>
+
+            <ul class="list-unstyled text-secondary mb-5">
+              <li class="mb-3">✔ 15 edited photos</li>
+              <li class="mb-3">✔ 1 minute cinematic video</li>
+              <li class="mb-3">✔ Up to 10 people</li>
+              <li class="mb-3">✔ Best for events</li>
+            </ul>
+
+            <button class="btn btn-main w-100">Select Package</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking" class="py-5">
+    <div class="container py-5">
+
+      <div class="text-center mb-5">
+        <h2 class="section-title mb-4">Booking Request</h2>
+        <p class="section-text">
+          Submit your request and wait for admin confirmation.
+        </p>
+      </div>
+
+      <div class="booking-card p-4 p-md-5 shadow-lg">
+        <form>
+          <div class="row g-4">
+
+            <div class="col-md-6">
+              <label class="form-label text-secondary">Full Name</label>
+              <input type="text" class="form-control" placeholder="Enter your full name">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label text-secondary">Contact Number</label>
+              <input type="text" class="form-control" placeholder="09XXXXXXXXX">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label text-secondary">Package</label>
+              <select class="form-select">
+                <option>Quick Shot</option>
+                <option>Starter Combo</option>
+                <option>Barkada Combo</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label text-secondary">Video Quality</label>
+              <select class="form-select">
+                <option>1080p</option>
+                <option>4K (+₱100)</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label text-secondary">Add-ons</label>
+
+              <div id="addons-container" class="d-grid gap-3 mb-3"></div>
+
+              <button
+                type="button"
+                class="btn btn-outline-light rounded-pill px-4 py-3 w-100"
+                onclick="addAddonSelector()"
+              >
+                + Add Add-on
+              </button>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label text-secondary">Available Schedule</label>
+              <select class="form-select">
+                <option>May 13, 2026</option>
+                <option>May 14, 2026</option>
+                <option>May 15, 2026</option>
+                <option>May 20, 2026</option>
+                <option>May 21, 2026</option>
+                <option>May 22, 2026</option>
+                <option>Every Sunday</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label text-secondary">Additional Notes</label>
+              <textarea rows="5" class="form-control" placeholder="Tell us more about your event"></textarea>
+            </div>
+
+            <div class="col-12">
+              <button type="submit" class="btn btn-main w-100 py-3 fs-5">
+                Generate Booking Request
+              </button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4 text-center">
+    <div class="container">
+      <p class="mb-0">
+        © 2026 MotionFrame Studio — Affordable Cinematic Photo & Video Services
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function addAddonSelector() {
+      const container = document.getElementById('addons-container');
+
+      const addonHTML = `
+        <div class="service-card p-3 addon-item">
+          <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap">
+
+            <select class="form-select bg-black text-white border-secondary">
+              <option selected disabled>Select an Add-on</option>
+              <option>Extra 5 Edited Photos (+₱50)</option>
+              <option>Extra 10 Edited Photos (+₱100)</option>
+              <option>4K Upgrade (+₱100)</option>
+              <option>Extra 30 Second Video (+₱150)</option>
+            </select>
+
+            <button
+              type="button"
+              class="btn btn-danger rounded-pill px-4"
+              onclick="this.parentElement.parentElement.remove()"
+            >
+              Remove
+            </button>
+
+          </div>
+        </div>
+      `;
+
+      container.insertAdjacentHTML('beforeend', addonHTML);
+    }
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
